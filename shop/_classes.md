@@ -1,6 +1,6 @@
 ---
 title: learn to draw whatever you like
-summary: drawing classes in lydney with chelsea hopkins, illustrator. a six week evening course in a small group, digital drawing over zoom, or one-to-one sessions built around you.
+summary: drawing classes in lydney with chelsea hopkins, illustrator. a six week evening course in a small group, one-to-one sessions built around you, or one-to-one digital drawing over zoom.
 shelf: three ways to learn
 strip: horse-brush.jpg | a horse bucking with its head down, drawn in loose black brush strokes; fox-heads-pencil.jpg | two fox heads sketched in pencil; dog-coloured-pencil.jpg | a tan dog sitting and looking up, drawn in coloured pencil, with the pencils beside it; blue-dragon-ink.jpg | a blue and teal dragon in ink and marker, rearing up among dots of colour; knight.jpg | a knight in armour with an orange plume and a green lance, riding a dappled grey horse under a yellow sun; unicorns.jpg | three pale unicorns with dark manes, heads bowed together, on a lilac background; green-dragon-ink.jpg | a green and yellow dragon climbing down through branches, in ink and marker; unicorns-and-trout.jpg | line drawings of two long-bodied unicorns and two trout; coyotes-painting.jpg | two coyotes with their mouths open, painted in profile against a dark background
 photo: chelsea.jpg
@@ -34,4 +34,4 @@ a machine can make a picture for you in seconds. making one yourself is the whol
 
 ## three ways to learn
 
-join a small evening group in lydney, learn to draw digitally over zoom from wherever you are, or book one-to-one sessions that i build entirely around you.
+join a small evening group in lydney, book one-to-one sessions that i build entirely around you, or learn to draw digitally with me, one-to-one over zoom, from wherever you are.
