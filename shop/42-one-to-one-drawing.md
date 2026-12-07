@@ -3,6 +3,7 @@ title: one-to-one drawing, six sessions
 price: 450
 category: classes
 kind: class
+order: 3
 image: one-to-one-drawing.jpg
 alt: a tan dog sitting and looking up, drawn in coloured pencil, with the pencils beside it
 ---
@@ -11,6 +12,8 @@ six two-hour sessions, just you and me, built entirely around what you want to d
 we start with a conversation. you tell me what you'd love to be able to draw, show me pictures you like and anything you've made already, and i write a plan for our six sessions from that.
 
 it might be portraits of your grandchildren. it might be dragons, comics, your own characters or a sketchbook you're not embarrassed by. whatever it is, every exercise, every reference picture and every demonstration is chosen for you.
+
+this is the thing a chatbot can't do. it can tell you how to draw a hand. it can't look at the hand you just drew, see where it went wrong and show you the one change that fixes it.
 
 ## how it works
 

@@ -3,6 +3,7 @@ title: beginners' drawing, six weeks
 price: 99
 category: classes
 kind: class
+order: 1
 image: beginners-drawing-course.jpg
 alt: a horse bucking with its head down, drawn in loose black brush strokes
 ---

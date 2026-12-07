@@ -1,12 +1,12 @@
 ---
 title: learn to draw whatever you like
-summary: drawing classes in lydney with chelsea hopkins, illustrator. a six week evening course in a small group, or one-to-one sessions built around you.
-shelf: two ways to learn
+summary: drawing classes in lydney with chelsea hopkins, illustrator. a six week evening course in a small group, digital drawing over zoom, or one-to-one sessions built around you.
+shelf: three ways to learn
 strip: horse-brush.jpg | a horse bucking with its head down, drawn in loose black brush strokes; fox-heads-pencil.jpg | two fox heads sketched in pencil; dog-coloured-pencil.jpg | a tan dog sitting and looking up, drawn in coloured pencil, with the pencils beside it; blue-dragon-ink.jpg | a blue and teal dragon in ink and marker, rearing up among dots of colour; knight.jpg | a knight in armour with an orange plume and a green lance, riding a dappled grey horse under a yellow sun; unicorns.jpg | three pale unicorns with dark manes, heads bowed together, on a lilac background; green-dragon-ink.jpg | a green and yellow dragon climbing down through branches, in ink and marker; unicorns-and-trout.jpg | line drawings of two long-bodied unicorns and two trout; coyotes-painting.jpg | two coyotes with their mouths open, painted in profile against a dark background
 photo: chelsea.jpg
 photoalt: chelsea laughing, with dark wavy hair and a tie-dye hoodie, in front of an orange wall
 ---
-drawing, imagination and experimentation in lydney.
+drawing, imagination and experimentation, in lydney and online.
 
 ## hello, i'm chelsea
 
@@ -24,4 +24,14 @@ there's no house style, no expectation of perfection and no requirement to have 
 
 my aim is to give you the skills, confidence and curiosity to keep drawing long after our time together is over.
 
-there are two ways to learn with me. join a small evening group for six weeks, or book one-to-one sessions that i build entirely around you.
+## taught by a person
+
+you can ask a chatbot how to draw a horse and it will give you a tidy list of steps. it can't see your drawing. it can't see how you're holding the charcoal, or notice that your horse went wrong at the shoulder and nowhere else.
+
+i can. i'll watch how you work and show you the one thing that will make the biggest difference to you that week.
+
+a machine can make a picture for you in seconds. making one yourself is the whole point.
+
+## three ways to learn
+
+join a small evening group in lydney, learn to draw digitally over zoom from wherever you are, or book one-to-one sessions that i build entirely around you.
