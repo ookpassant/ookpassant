@@ -35,3 +35,9 @@ a machine can make a picture for you in seconds. making one yourself is the whol
 ## three ways to learn
 
 join a small evening group in lydney, book one-to-one sessions that i build entirely around you, or learn to draw digitally with me in 30 days, one-to-one over zoom, from wherever you are.
+
+## give it to someone
+
+every one of these can be bought as a gift voucher. i'll send you a voucher to print or forward, and whoever you give it to books their own dates with me. vouchers are good for 12 months.
+
+you'll find the voucher button on each class page.

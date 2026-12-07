@@ -250,7 +250,7 @@ const items = shopFiles.filter((f) => !f.startsWith('_')).map((file) => {
   const price = Number(String(data.price || '').replace(/^£/, ''));
   if (!data.title) throw new Error(`shop/${file} needs a title`);
   if (!(price > 0)) throw new Error(`shop/${file} needs a price, in pounds (price: 6.50)`);
-  for (const key of ['buy', 'nopost']) {
+  for (const key of ['buy', 'nopost', 'gift']) {
     if (data[key] && !/^https:\/\//.test(data[key])) throw new Error(`shop/${file}: ${key} must be a full https:// link`);
   }
   const images = String(data.image || '').split(',').map((f) => f.trim()).filter(Boolean);
@@ -268,6 +268,8 @@ const items = shopFiles.filter((f) => !f.startsWith('_')).map((file) => {
     summary: body.trim().split(/\n\s*\n/)[0].replace(/\s+/g, ' '),
     buy: data.buy || '',
     nopost: data.nopost || '',
+    gift: data.gift || '',
+    voucher: bool(data.voucher, true),
     sold: bool(data.sold),
     // a class is booked, not posted. see the note at the top of this file.
     isClass: String(data.kind || '').trim().toLowerCase() === 'class',
@@ -294,9 +296,16 @@ function buyButton(i) {
   if (i.sold) return `<span class="item-buy item-buy--off">${i.isClass ? 'full' : 'sold'}</span>`;
   if (!shopOpen) return `<span class="item-buy item-buy--off">not on sale yet</span>`;
   if (i.isClass) {
-    return i.buy
+    const book = i.buy
       ? `<a class="item-buy" href="${esc(i.buy)}" data-item="${esc(i.slug)}" data-how="booking">book a place · ${money(i.price)}</a>`
       : `<a class="item-buy mail" data-u="hello" data-d="chelseahopkins.co.uk" data-s="${esc(`booking: ${i.title}`)}" data-item="${esc(i.slug)}" href="#">email to book · ${money(i.price)}</a>`;
+    // every class can be given as a gift. gift: is a stripe link for the voucher;
+    // without one the button is an email. voucher: false takes the button away.
+    if (!i.voucher) return book;
+    const gift = i.gift
+      ? `<a class="item-buy item-buy--second" href="${esc(i.gift)}" data-item="${esc(i.slug)}" data-how="voucher">buy as a gift voucher · ${money(i.price)}</a>`
+      : `<a class="item-buy item-buy--second mail" data-u="hello" data-d="chelseahopkins.co.uk" data-s="${esc(`gift voucher: ${i.title}`)}" data-item="${esc(i.slug)}" data-how="voucher" href="#">email for a gift voucher · ${money(i.price)}</a>`;
+    return book + gift + `<p class="item-buy-note">a voucher is for giving. i'll send you one to print or forward, and they pick their own dates. it's good for 12 months.</p>`;
   }
   if (i.buy) {
     return `<a class="item-buy" href="${esc(i.buy)}" data-item="${esc(i.slug)}">buy · ${money(i.price)} + £2 postage</a>` +
