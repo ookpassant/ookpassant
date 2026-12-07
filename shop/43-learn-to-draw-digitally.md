@@ -9,52 +9,37 @@ order: 3
 image: learn-to-draw-digitally.jpg
 alt: a knight in armour with an orange plume and a green lance, drawn digitally in flat colour
 ---
-thirty days of learning to draw on a screen. four weekly two-hour sessions, just you and me, live on zoom from wherever you are.
+four private, two-hour digital drawing lessons over zoom, spread across 30 days. i'll share my screen to demonstrate techniques, and you can share yours so i can help with your drawing as you work.
 
-i'll share my canvas so you can watch every stroke as i make it. you'll share yours, so i can see what your hand is doing and help you while you draw.
-
-you don't need to have drawn digitally before. if there's a tablet in a drawer that you've been meaning to get the hang of, this is for you.
+you don't need any experience with digital drawing. i'll tailor the lessons to the sort of pictures you want to make.
 
 ## what we'll cover
 
-we start with a chat about what you want to make, and i shape our four sessions around it. this is the usual route.
+**week one · getting started**<br>
+set up your tablet and software, practise drawing lines and shapes, and get used to pen pressure.
 
-**week one · making friends with the pen**<br>
-getting your tablet and software set up properly, then lines, shapes and pressure until the pen starts to feel like a pen.
+**week two · sketches and layers**<br>
+learn to use layers to work from a rough sketch to a clean drawing.
 
-**week two · sketching in layers**<br>
-a rough sketch underneath, a cleaner drawing on top. how layers work, and why they make you braver.
+**week three · tone and colour**<br>
+use brushes to block in light and shadow, then add colour beneath your linework.
 
-**week three · light, dark and colour**<br>
-blocking in tone with big brushes, then a small palette of colour under your linework, without turning everything to mud.
-
-**week four · something of your own**<br>
-a finished piece of your choosing, start to finish, with brushes you like, saved ready to print or post.
+**week four · your own drawing**<br>
+work on a finished illustration of your choice and export it for printing or sharing online.
 
 ## what you'll need
 
-* a pen tablet. a basic wacom, huion or xp-pen is plenty
-* a computer that can comfortably run your tablet and a zoom call at the same time
-* clip studio paint. its free trial lasts 30 days, which is why the four sessions run a week apart. start the trial the day of our first session and you can finish the course before you decide whether to buy it
-* a steady internet connection
+* a pen tablet, such as a basic wacom, huion or xp-pen
+* a computer that can run the drawing software and zoom at the same time
+* clip studio paint. we'll use its 30-day free trial, so start the trial on the day of our first lesson
+* a reliable internet connection
 
-if you're not sure your setup is up to it, email me what you've got and i'll tell you.
+if you're unsure whether your equipment is suitable, send me an email with what you've got.
 
-## a person on the other end
+## booking
 
-anyone can type a sentence into a machine and get a picture back in seconds. these sessions are for people who want to be the one who drew it.
+we'll meet once a week at an agreed time (uk time). email me with what you'd like to draw and what equipment you have. we'll agree a plan and start date before you pay.
 
-a chatbot can list the steps. it can't watch your screen, see that your lines wobble because you're drawing from the wrist, and show you what to change. i can.
+## cancellations
 
-## the practical bits
-
-* four sessions on zoom, two hours each, one a week
-* just you and me
-* a day and time to suit you, uk time
-* complete beginners welcome
-
-to book, drop me an email and tell me a little about what you'd like to draw and what kit you have. we'll have a chat first, and i won't ask for any payment until we've agreed a plan and a start date.
-
-## if your plans change
-
-give me 48 hours' notice and we'll move a session to another day that week. if you need to stop altogether, i'll refund the sessions we haven't had.
+give me 48 hours' notice if you need to rearrange a lesson within the same week. if you decide to stop the course, i'll refund any remaining sessions.
