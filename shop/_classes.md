@@ -34,4 +34,4 @@ a machine can make a picture for you in seconds. making one yourself is the whol
 
 ## three ways to learn
 
-join a small evening group in lydney, book one-to-one sessions that i build entirely around you, or learn to draw digitally with me, one-to-one over zoom, from wherever you are.
+join a small evening group in lydney, book one-to-one sessions that i build entirely around you, or learn to draw digitally with me in 30 days, one-to-one over zoom, from wherever you are.

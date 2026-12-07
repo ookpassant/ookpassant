@@ -1,5 +1,5 @@
 ---
-title: learn to draw digitally, one-to-one
+title: learn to draw digitally, 30 days one-to-one
 price: 420
 category: classes
 kind: class
@@ -7,7 +7,7 @@ order: 3
 image: learn-to-draw-digitally.jpg
 alt: a knight in armour with an orange plume and a green lance, drawn digitally in flat colour
 ---
-six two-hour sessions of learning to draw on a screen, just you and me, live on zoom from wherever you are.
+thirty days of learning to draw on a screen. six two-hour sessions, just you and me, live on zoom from wherever you are.
 
 i'll share my canvas so you can watch every stroke as i make it. you'll share yours, so i can see what your hand is doing and help you while you draw.
 
@@ -39,7 +39,7 @@ a finished piece of your choosing, start to finish, saved ready to print or post
 
 * a pen tablet. a basic wacom, huion or xp-pen is plenty
 * a computer that can comfortably run your tablet and a zoom call at the same time
-* clip studio paint. there's a free trial to start you off, and i'll help you get it set up before we start
+* clip studio paint. its free trial lasts 30 days, which is why we fit all six sessions inside 30 days. start the trial the day of our first session and you can finish the course before you decide whether to buy it
 * a steady internet connection
 
 if you're not sure your setup is up to it, email me what you've got and i'll tell you.
@@ -52,13 +52,13 @@ a chatbot can list the steps. it can't watch your screen, see that your lines wo
 
 ## the practical bits
 
-* six sessions on zoom, two hours each
+* six sessions on zoom, two hours each, all within 30 days
 * just you and me
-* days and times to suit you, daytime or evening, uk time
+* one or two sessions a week, at days and times to suit you, uk time
 * complete beginners welcome
 
 to book, drop me an email and tell me a little about what you'd like to draw and what kit you have. we'll have a chat first, and i won't ask for any payment until we've agreed a plan and a start date.
 
 ## if your plans change
 
-give me 48 hours' notice and we'll move a session to another day. if you need to stop altogether, i'll refund the sessions we haven't had.
+give me 48 hours' notice and we'll move a session to another day inside the 30 days. if you need to stop altogether, i'll refund the sessions we haven't had.
