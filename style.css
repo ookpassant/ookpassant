@@ -947,3 +947,33 @@ a.item-buy:hover { background: var(--blue); border-color: var(--blue); color: va
   .item-photo .doodle-label { font-size: .62rem; padding: .5em .7em; box-shadow: 3px 3px 0 var(--yellow); }
   .item-page-photos { padding-right: 3px; }
 }
+
+/* ---------- classes ---------- */
+/* the lead-in page: a photo beside the hello, a strip of work, then the cards. */
+
+.classes-hello { display: grid; gap: 2rem; align-items: start; margin-top: 1.5rem; }
+@media (min-width: 52rem) { .classes-hello { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 3.5rem; } }
+.classes-photo { margin: 0; border: 3px solid var(--ink); padding: .5rem; background: var(--paper-2); box-shadow: var(--hard); max-width: 19rem; }
+.classes-photo img, .classes-photo .doodle { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.classes-photo .doodle { display: grid; }
+.classes-hello .note-body > :first-child { margin-top: 0; }
+
+/* a strip of film: a dark band, sprocket holes top and bottom, frames that scroll sideways. */
+.filmstrip {
+  list-style: none; margin: 3.5rem calc(-1 * var(--gutter)) 0; padding: 1.9rem var(--gutter);
+  display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x proximity;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 .7rem, var(--paper) .7rem 1.5rem, transparent 1.5rem 2.2rem) 0 .55rem / auto .75rem repeat-x,
+    repeating-linear-gradient(90deg, transparent 0 .7rem, var(--paper) .7rem 1.5rem, transparent 1.5rem 2.2rem) 0 calc(100% - .55rem) / auto .75rem repeat-x,
+    var(--ink);
+}
+.filmstrip li { flex: none; scroll-snap-align: start; }
+.filmstrip img, .filmstrip .doodle { display: block; height: 15rem; width: auto; border-radius: 3px; }
+.filmstrip .doodle { display: grid; aspect-ratio: 4 / 5; }
+.filmstrip .doodle-label { font-size: .75rem; }
+@media (prefers-color-scheme: dark) { .filmstrip { outline: 1px solid var(--line); } }
+@media (max-width: 40rem) { .filmstrip img, .filmstrip .doodle { height: 11rem; } }
+
+.class-cards { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.class-card-about { display: block; margin-top: .6rem; color: var(--ink-2); font-size: .98rem; line-height: 1.5; }
+@media (max-width: 40rem) { .class-cards { grid-template-columns: 1fr; } }

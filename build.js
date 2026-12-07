@@ -44,12 +44,16 @@
 // they show only while there are no real items, on a page that says so and
 // stays out of search engines and the site's own links. shop/_info.md is the
 // small print under the items.
+//
+// a class is a shop item with `kind: class`. nothing gets posted, so its button
+// says "book a place" with no postage line, `nopost` is ignored, the fallback
+// with no `buy` link is "email to book", and `sold: true` reads as "full".
 
 const fs = require('fs');
 const path = require('path');
 
 const { parse, bool } = require('./lib/frontmatter');
-const { render } = require('./lib/markdown');
+const { render, jpegSize } = require('./lib/markdown');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, '_site');
@@ -265,6 +269,8 @@ const items = shopFiles.filter((f) => !f.startsWith('_')).map((file) => {
     buy: data.buy || '',
     nopost: data.nopost || '',
     sold: bool(data.sold),
+    // a class is booked, not posted. see the note at the top of this file.
+    isClass: String(data.kind || '').trim().toLowerCase() === 'class',
     example: bool(data.example),
     order: data.order !== undefined ? Number(data.order) : Infinity,
     html: render(body),
@@ -285,8 +291,13 @@ const shopOpen = realItems.length > 0;
 const onSale = shopOpen ? realItems : items;
 
 function buyButton(i) {
-  if (i.sold) return `<span class="item-buy item-buy--off">sold</span>`;
+  if (i.sold) return `<span class="item-buy item-buy--off">${i.isClass ? 'full' : 'sold'}</span>`;
   if (!shopOpen) return `<span class="item-buy item-buy--off">not on sale yet</span>`;
+  if (i.isClass) {
+    return i.buy
+      ? `<a class="item-buy" href="${esc(i.buy)}" data-item="${esc(i.slug)}" data-how="booking">book a place · ${money(i.price)}</a>`
+      : `<a class="item-buy mail" data-u="hello" data-d="chelseahopkins.co.uk" data-s="${esc(`booking: ${i.title}`)}" data-item="${esc(i.slug)}" href="#">email to book · ${money(i.price)}</a>`;
+  }
   if (i.buy) {
     return `<a class="item-buy" href="${esc(i.buy)}" data-item="${esc(i.slug)}">buy · ${money(i.price)} + £2 postage</a>` +
       (i.nopost
@@ -305,13 +316,16 @@ const photo = (i, file, lazy) => (file
 // words and the button live on the item's own page.
 const item = (i) =>
   `<li class="item${i.sold ? ' item--sold' : ''}"><a href="/shop/${esc(i.slug)}/">` +
-  `<span class="item-frame">${photo(i, i.images[0], true)}${i.sold ? '<span class="item-flag">sold</span>' : ''}</span>` +
+  `<span class="item-frame">${photo(i, i.images[0], true)}${i.sold ? `<span class="item-flag">${i.isClass ? 'full' : 'sold'}</span>` : ''}</span>` +
   `<span class="item-title">${esc(i.title)}</span>` +
   `<span class="item-price">${money(i.price)}</span>` +
   `</a></li>`;
 
+// classes are not on the shop shelves. they have their own page, /classes/,
+// which opens with shop/_classes.md and then lists them.
+const classes = onSale.filter((i) => i.isClass);
 const shelves = [];
-for (const i of onSale) {
+for (const i of onSale.filter((i) => !i.isClass)) {
   let shelf = shelves.find((s) => s.category === i.category);
   if (!shelf) shelves.push(shelf = { category: i.category, items: [] });
   shelf.items.push(i);
@@ -330,13 +344,13 @@ const shopNotice = shopOpen || !items.length ? '' : '<p class="shop-notice"><b>n
 fs.mkdirSync(path.join(OUT, 'shop'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'shop', 'index.html'), fill(fs.readFileSync(path.join(ROOT, 'templates', 'shop.html'), 'utf8'), {
   robots: shopRobots,
-  count: shopOpen ? ` · ${onSale.length}` : '',
+  count: shopOpen ? ` · ${onSale.length - classes.length}` : '',
   notice: shopNotice,
   // with one shelf there is nowhere to jump to.
   nav: shelves.length > 1
     ? `<nav class="shelf-nav" aria-label="shelves">${shelves.map((s) => `<a href="#${shelfId(s.category)}">${esc(s.category)}</a>`).join('')}</nav>`
     : '',
-  shelves: onSale.length
+  shelves: shelves.length
     ? shelves.map((s) => `<section class="group" id="${shelfId(s.category)}">\n<h2 class="group-head">${esc(s.category)}<span class="group-count">${s.items.length}</span></h2>\n` +
         `<ul class="items">\n${s.items.map(item).join('\n')}\n</ul>\n</section>`).join('\n')
     : '<p class="prose">nothing on the shelves yet.</p>',
@@ -364,13 +378,68 @@ for (const i of onSale) {
       },
     }).replace(/</g, '\\u003c'),
     category: esc(i.category),
-    shelf: shelves.length > 1 ? `#${shelfId(i.category)}` : '',
+    section: i.isClass ? 'classes' : 'shop',
+    backto: i.isClass ? 'back to the classes' : 'back to the shop',
+    more: i.isClass ? '/classes/' : `/shop/${shelves.length > 1 ? `#${shelfId(i.category)}` : ''}`,
     notice: shopNotice,
     photos: i.images.length ? i.images.map((f, n) => photo(i, f, n > 0)).join('\n') : photo(i, '', false),
     price: money(i.price),
     about: i.html,
     buy: buyButton(i),
     sold: i.sold ? ' item-page--sold' : '',
+  }));
+}
+
+// ---------- classes ----------
+// /classes/ is the lead-in page: who is teaching, a strip of her work, then the
+// classes as cards. the words and pictures come from shop/_classes.md.
+//   photo: me.jpg                       a photo of chelsea, in assets/classes/
+//   photoalt: what is in it
+//   strip: fox.jpg | a fox in ink; boar.jpg | a boar in charcoal
+// each strip entry is a file in assets/classes/, a pipe, then its alt text.
+// until the files are there, the page shows empty frames.
+
+const classesPath = path.join(shopDir, '_classes.md');
+if (classes.length) {
+  const lead = fs.existsSync(classesPath) ? parse(fs.readFileSync(classesPath, 'utf8')) : { data: {}, body: '' };
+  const classAsset = (f, what) => {
+    if (!fs.existsSync(path.join(ROOT, 'assets', 'classes', f))) throw new Error(`shop/_classes.md wants assets/classes/${f} for the ${what}, which is not there`);
+    return `/assets/classes/${esc(f)}`;
+  };
+  const empty = (label) => `<div class="doodle" role="img" aria-label="no picture yet"><span class="doodle-label">${label}</span></div>`;
+
+  if (lead.data.photo && !lead.data.photoalt) throw new Error('shop/_classes.md has a photo, so it needs photoalt');
+  const portrait = lead.data.photo
+    ? `<img src="${classAsset(lead.data.photo, 'photo')}" alt="${esc(lead.data.photoalt)}" decoding="async">`
+    : empty('photo of me to come');
+
+  const frames = String(lead.data.strip || '').split(';').map((s) => s.trim()).filter(Boolean).map((s) => {
+    const [f, alt] = s.split('|').map((p) => p.trim());
+    if (!alt) throw new Error(`shop/_classes.md: the strip picture ${f} needs alt text after a pipe (fox.jpg | a fox in ink)`);
+    // real width and height, so the strip is the right length before the pictures load.
+    const size = jpegSize(path.join(ROOT, 'assets', 'classes', f));
+    return `<li><img src="${classAsset(f, 'strip')}" alt="${esc(alt)}"${size ? ` width="${size.width}" height="${size.height}"` : ''} decoding="async"></li>`;
+  });
+  const strip = frames.length ? frames : Array.from({ length: 6 }, () => `<li>${empty('my work to come')}</li>`);
+
+  // a class card says what the class is, not just what it is called.
+  const classCard = (i) =>
+    `<li class="item class-card${i.sold ? ' item--sold' : ''}"><a href="/shop/${esc(i.slug)}/">` +
+    `<span class="item-frame">${photo(i, i.images[0], true)}${i.sold ? '<span class="item-flag">full</span>' : ''}</span>` +
+    `<span class="item-title">${esc(i.title)}</span>` +
+    `<span class="item-price">${money(i.price)}</span>` +
+    `<span class="class-card-about">${esc(i.summary)}</span>` +
+    `</a></li>`;
+
+  fs.mkdirSync(path.join(OUT, 'classes'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'classes', 'index.html'), fill(fs.readFileSync(path.join(ROOT, 'templates', 'classes.html'), 'utf8'), {
+    robots: shopRobots,
+    title: esc(lead.data.title || 'classes'),
+    summary: esc(lead.data.summary || 'drawing classes with chelsea hopkins.'),
+    lead: `<div class="classes-hello">\n<figure class="classes-photo">${portrait}</figure>\n<div class="note-body">\n${render(lead.body)}</div>\n</div>`,
+    strip: `<ul class="filmstrip" aria-label="some of my work">\n${strip.join('\n')}\n</ul>`,
+    classes: `<section class="group" id="classes">\n<h2 class="group-head">${esc(lead.data.shelf || 'classes')}<span class="group-count">${classes.length}</span></h2>\n` +
+      `<ul class="items class-cards">\n${classes.map(classCard).join('\n')}\n</ul>\n</section>`,
   }));
 }
 
@@ -411,6 +480,7 @@ const urls = [
   ...(listed.length ? [{ loc: `${SITE}/notes/`, lastmod: listed[0].date, freq: 'weekly' }] : []),
   { loc: `${SITE}/about/`, lastmod: today, freq: 'monthly' },
   ...(shopOpen ? [{ loc: `${SITE}/shop/`, lastmod: today, freq: 'weekly' }] : []),
+  ...(classes.length ? [{ loc: `${SITE}/classes/`, lastmod: today, freq: 'weekly' }] : []),
   ...(shopOpen ? onSale.map((i) => ({ loc: `${SITE}/shop/${i.slug}/`, lastmod: today, freq: 'weekly' })) : []),
   ...listed.map((n) => ({ loc: SITE + n.url, lastmod: n.date, freq: 'yearly' })),
 ];
@@ -451,6 +521,6 @@ console.log(
   `built ${all.length} note${all.length === 1 ? '' : 's'} into ${path.relative(ROOT, OUT)}/` +
   (lockedCount ? ` · ${lockedCount} locked` : '') +
   (hidden ? ` · ${hidden} unlisted` : '') +
-  (shopOpen ? ` · ${onSale.length} in the shop` : items.length ? ' · shop shows stand-ins only' : '') +
+  (shopOpen ? ` · ${onSale.length - classes.length} in the shop${classes.length ? ` · ${classes.length} classes` : ''}` : items.length ? ' · shop shows stand-ins only' : '') +
   (HOLDING ? ' · homepage is the holding page' : ''),
 );
