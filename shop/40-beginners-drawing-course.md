@@ -11,21 +11,21 @@ alt: a horse bucking with its head down, drawn in loose black brush strokes
 ---
 a six-week evening drawing course for beginners in lydney, starting the week of 18 january. there are ten places and all materials are included.
 
-i'll teach you the basics of drawing using charcoal, ink and coloured pencils. you can use those skills to draw anything you like, including fantasy, manga and comics. i'll adapt our exercises to suit what the group is interested in.
+i'll teach you the basics of drawing using pencil and ink, with some charcoal and coloured pencil work too. you can use those skills to draw anything you like, including fantasy, manga and comics. i'll adapt our exercises to suit what the group is interested in.
 
 ## what we'll cover
 
 **week one · line and proportion**<br>
-draw in charcoal and ink, learning to measure, break things down into shapes and get the proportions right.
+use pencil and ink to measure, break things down into shapes and get the proportions right.
 
 **week two · light and shadow**<br>
-make a charcoal drawing using just three tones: light, middle and dark.
+practise shading in pencil and try charcoal, working with three tones: light, middle and dark.
 
 **week three · figure drawing**<br>
-quick sketches of figures to practise drawing movement, weight and proportions.
+quick figure sketches in pencil and ink to practise drawing movement, weight and proportions.
 
 **week four · depth and atmosphere**<br>
-use charcoal and ink washes to draw distance, mist, light and soft edges.
+use pencil shading and ink washes to draw distance, mist, light and soft edges.
 
 **week five · colour**<br>
 learn to layer and mix coloured pencils on paper, use colour in shadows and draw a portrait.
