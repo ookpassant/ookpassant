@@ -9,40 +9,24 @@ order: 2
 image: one-to-one-drawing.jpg
 alt: a tan dog sitting and looking up, drawn in coloured pencil, with the pencils beside it
 ---
-six two-hour sessions, just you and me, built entirely around what you want to draw.
+six private, two-hour drawing lessons in or near lydney. i'll plan them around what you want to draw and what you'd like to improve.
 
-we start with a conversation. you tell me what you'd love to be able to draw, show me pictures you like and anything you've made already, and i write a plan for our six sessions from that.
+you might want to draw portraits, animals, dragons, comics or your own characters. you can start from scratch or work on something you're already drawing.
 
-it might be portraits of your grandchildren. it might be dragons, comics, your own characters or a sketchbook you're not embarrassed by. whatever it is, every exercise, every reference picture and every demonstration is chosen for you.
+## how the lessons work
 
-this is the thing a chatbot can't do. it can tell you how to draw a hand. it can't look at the hand you just drew, see where it went wrong and show you the one change that fixes it.
+before we start, we'll talk about what you'd like to learn. you can show me any drawings you've done and examples of work you like. i'll put together a plan for the six sessions.
 
-## how it works
+in the first five sessions, we'll work on the techniques you need. we'll spend the sixth session working on a finished drawing of your choice.
 
-**before we start**<br>
-a chat about what you want to draw and where you are now. send me pictures you love. i'll send you back a plan for the six sessions.
+i'll give you a short sketchbook exercise between lessons, and you can send me photos of your drawings for feedback.
 
-**sessions one to five**<br>
-the fundamentals you need for the pictures you want to make, at your pace. if something clicks, we move on. if something needs longer, it gets longer.
+## materials and booking
 
-**session six**<br>
-a finished piece of your own, start to finish, with me beside you.
+charcoal, ink, pencils and paper are included. if you'd prefer to work in watercolour, pastel or another medium, i'll let you know what to buy.
 
-**in between**<br>
-a small sketchbook task each week, and you can send me photos of what you've drawn for feedback.
+email me with a little about what you'd like to draw. lessons can be during the day or in the evening. we'll agree a plan and start date before you pay.
 
-## the practical bits
+## cancellations
 
-* six sessions of two hours each
-* days and times to suit you, daytime or evening
-* in or near lydney
-* charcoal, ink, pencils and paper provided
-* complete beginners welcome, and so is anyone who's stuck
-
-we can work in other materials too, like watercolour or pastel. if we do, i'll give you a short list of what to pick up.
-
-to book, drop me an email and tell me a little about what you'd like to draw. we'll have a chat first, and i won't ask for any payment until we've agreed a plan and a start date.
-
-## if your plans change
-
-give me 48 hours' notice and we'll move a session to another day. if you need to stop altogether, i'll refund the sessions we haven't had.
+give me 48 hours' notice if you need to rearrange a lesson. if you decide to stop the course, i'll refund any remaining sessions.
