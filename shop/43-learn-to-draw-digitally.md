@@ -39,7 +39,7 @@ a finished piece of your choosing, start to finish, saved ready to print or post
 
 * a pen tablet. a basic wacom, huion or xp-pen is plenty
 * a computer that can comfortably run your tablet and a zoom call at the same time
-* krita, which is free. i'll help you get it set up before we start
+* clip studio paint. there's a free trial to start you off, and i'll help you get it set up before we start
 * a steady internet connection
 
 if you're not sure your setup is up to it, email me what you've got and i'll tell you.
