@@ -269,6 +269,8 @@ const items = shopFiles.filter((f) => !f.startsWith('_')).map((file) => {
     buy: data.buy || '',
     nopost: data.nopost || '',
     gift: data.gift || '',
+    // facts: six weeks | two hours a week | group of ten. shown as a row under the price.
+    facts: String(data.facts || '').split('|').map((f) => f.trim()).filter(Boolean),
     voucher: bool(data.voucher, true),
     sold: bool(data.sold),
     // a class is booked, not posted. see the note at the top of this file.
@@ -292,7 +294,7 @@ const realItems = items.filter((i) => !i.example);
 const shopOpen = realItems.length > 0;
 const onSale = shopOpen ? realItems : items;
 
-function buyButton(i) {
+function buyButton(i, { withGift = true } = {}) {
   if (i.sold) return `<span class="item-buy item-buy--off">${i.isClass ? 'full' : 'sold'}</span>`;
   if (!shopOpen) return `<span class="item-buy item-buy--off">not on sale yet</span>`;
   if (i.isClass) {
@@ -301,7 +303,7 @@ function buyButton(i) {
       : `<a class="item-buy mail" data-u="hello" data-d="chelseahopkins.co.uk" data-s="${esc(`booking: ${i.title}`)}" data-item="${esc(i.slug)}" href="#">email to book · ${money(i.price)}</a>`;
     // every class can be given as a gift. gift: is a stripe link for the voucher;
     // without one the button is an email. voucher: false takes the button away.
-    if (!i.voucher) return book;
+    if (!i.voucher || !withGift) return book;
     const gift = i.gift
       ? `<a class="item-buy item-buy--second" href="${esc(i.gift)}" data-item="${esc(i.slug)}" data-how="voucher">buy as a gift voucher · ${money(i.price)}</a>`
       : `<a class="item-buy item-buy--second mail" data-u="hello" data-d="chelseahopkins.co.uk" data-s="${esc(`gift voucher: ${i.title}`)}" data-item="${esc(i.slug)}" data-how="voucher" href="#">email for a gift voucher · ${money(i.price)}</a>`;
@@ -366,6 +368,17 @@ fs.writeFileSync(path.join(OUT, 'shop', 'index.html'), fill(fs.readFileSync(path
   info: shopInfo ? `<section class="shop-info note-body">\n${shopInfo}</section>` : '',
 }));
 
+// a class page says a lot. everything under a heading folds away, with the
+// first section left open, so the page is a list of headings, not a wall.
+function fold(html, open = 1) {
+  const parts = html.split(/(?=<h2[\s>])/);
+  const head = /^<h2[\s>]/.test(parts[0]) ? '' : parts.shift();
+  return head + parts.map((part, n) => {
+    const m = part.match(/^<h2[^>]*>([\s\S]*?)<\/h2>/);
+    return m ? `<details class="fold"${n < open ? ' open' : ''}><summary>${m[1]}</summary>\n${part.slice(m[0].length)}</details>\n` : part;
+  }).join('');
+}
+
 const itemTpl = fs.readFileSync(path.join(ROOT, 'templates', 'shop-item.html'), 'utf8');
 for (const i of onSale) {
   const url = `${SITE}/shop/${i.slug}/`;
@@ -393,9 +406,13 @@ for (const i of onSale) {
     notice: shopNotice,
     photos: i.images.length ? i.images.map((f, n) => photo(i, f, n > 0)).join('\n') : photo(i, '', false),
     price: money(i.price),
-    about: i.html,
-    buy: buyButton(i),
-    sold: i.sold ? ' item-page--sold' : '',
+    about: i.isClass ? fold(i.html) : i.html,
+    // on a class page the buttons sit under the price, where they can be found
+    // without reading everything first. the booking button repeats at the end.
+    facts: i.facts.length ? `<ul class="item-facts">${i.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '',
+    buytop: i.isClass ? `<div class="item-buy-top">${buyButton(i)}</div>` : '',
+    buy: i.isClass ? buyButton(i, { withGift: false }) : buyButton(i),
+    sold: (i.sold ? ' item-page--sold' : '') + (i.isClass ? ' item-page--class' : ''),
   }));
 }
 
@@ -411,6 +428,11 @@ for (const i of onSale) {
 const classesPath = path.join(shopDir, '_classes.md');
 if (classes.length) {
   const lead = fs.existsSync(classesPath) ? parse(fs.readFileSync(classesPath, 'utf8')) : { data: {}, body: '' };
+  // what comes before the first heading is the opening line, shown above the
+  // classes. the rest, the hello, comes after them.
+  const cut = lead.body.search(/^## /m);
+  const leadIntro = (cut < 0 ? lead.body : lead.body.slice(0, cut)).trim();
+  const leadRest = cut < 0 ? '' : lead.body.slice(cut);
   const classAsset = (f, what) => {
     if (!fs.existsSync(path.join(ROOT, 'assets', 'classes', f))) throw new Error(`shop/_classes.md wants assets/classes/${f} for the ${what}, which is not there`);
     return `/assets/classes/${esc(f)}`;
@@ -445,7 +467,8 @@ if (classes.length) {
     robots: shopRobots,
     title: esc(lead.data.title || 'classes'),
     summary: esc(lead.data.summary || 'drawing classes with chelsea hopkins.'),
-    lead: `<div class="classes-hello">\n<figure class="classes-photo">${portrait}</figure>\n<div class="note-body">\n${render(lead.body)}</div>\n</div>`,
+    intro: leadIntro ? `<div class="classes-intro">${render(leadIntro)}</div>` : '',
+    lead: `<div class="classes-hello">\n<figure class="classes-photo">${portrait}</figure>\n<div class="note-body">\n${render(leadRest)}</div>\n</div>`,
     strip: `<ul class="filmstrip" aria-label="some of my work">\n${strip.join('\n')}\n</ul>`,
     classes: `<section class="group" id="classes">\n<h2 class="group-head">${esc(lead.data.shelf || 'classes')}<span class="group-count">${classes.length}</span></h2>\n` +
       `<ul class="items class-cards">\n${classes.map(classCard).join('\n')}\n</ul>\n</section>`,

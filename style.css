@@ -977,3 +977,33 @@ a.item-buy:hover { background: var(--blue); border-color: var(--blue); color: va
 .class-cards { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
 .class-card-about { display: block; margin-top: .6rem; color: var(--ink-2); font-size: .98rem; line-height: 1.5; }
 @media (max-width: 40rem) { .class-cards { grid-template-columns: 1fr; } }
+
+/* a class page: facts and buttons first, then sections that fold. the picture
+   stays put while the words scroll, the other way round from a keyring. */
+.item-facts { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.item-facts li { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; border: 1.5px solid var(--ink); padding: .4rem .65rem; border-radius: 14px 5px 12px 4px / 5px 12px 4px 11px; }
+.item-buy-top { margin-bottom: 2.25rem; }
+@media (min-width: 48.01rem) {
+  .item-page--class .item-page-text { position: static; }
+  .item-page--class .item-page-photos { position: sticky; top: 2rem; }
+}
+
+.fold, .more { border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold > summary, .more > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: .6em; padding: 1rem 0; }
+.fold > summary::-webkit-details-marker, .more > summary::-webkit-details-marker { display: none; }
+.fold > summary { text-transform: none; font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.15; letter-spacing: -.015em; }
+.fold > summary::before { content: "✦"; color: var(--blue); font-size: .6em; }
+.fold > summary::after, .more > summary::after { content: "+"; margin-left: auto; font-family: var(--mono); font-weight: 400; font-size: 1.1rem; color: var(--muted); }
+.fold[open] > summary::after, .more[open] > summary::after { content: "−"; }
+.fold > summary:hover, .more > summary:hover { color: var(--blue); }
+.fold > :last-child { margin-bottom: 1.5rem; }
+.fold > summary + * { margin-top: 0; }
+.more { border-bottom: 1px solid var(--line); margin: 1.5rem 0; }
+.more > summary { font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: .85rem 0; }
+.more > :last-child { margin-bottom: 1.25rem; }
+
+.classes-intro { font-size: 1.25rem; max-width: 40rem; margin: 0 0 .5rem; }
+.classes-intro p { margin: 0; }
+.shop-main .classes-intro + .group { margin-top: 2rem; }
+.classes-hello { margin-top: 3.5rem; }
