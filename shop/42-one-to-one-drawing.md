@@ -3,6 +3,7 @@ title: one-to-one drawing, six sessions
 price: 450
 category: classes
 kind: class
+facts: six sessions | two hours each | just you and me | in or near lydney | days to suit you
 gift: https://buy.stripe.com/00wcN45jL2JQcV2dDI2cg0I
 order: 2
 image: one-to-one-drawing.jpg

@@ -3,6 +3,7 @@ title: learn to draw digitally, 30 days one-to-one
 price: 280
 category: classes
 kind: class
+facts: four weekly sessions | two hours each | one-to-one on zoom | your own tablet and computer
 gift: https://buy.stripe.com/eVq6oG4fHfwC7AI9ns2cg0J
 order: 3
 image: learn-to-draw-digitally.jpg

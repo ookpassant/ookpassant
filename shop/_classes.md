@@ -6,13 +6,16 @@ strip: horse-brush.jpg | a horse bucking with its head down, drawn in loose blac
 photo: chelsea.jpg
 photoalt: chelsea laughing, with dark wavy hair and a tie-dye hoodie, in front of an orange wall
 ---
-drawing, imagination and experimentation, in lydney and online.
+drawing, imagination and experimentation, in lydney and online. three ways to learn, all taught by me.
 
 ## hello, i'm chelsea
 
 i'm an illustrator and creative professional with a ba (hons) in illustration and over a decade of professional creative experience.
 
 i love drawing animals, imaginary creatures, characters and little worlds of my own. my work ranges from loose, expressive drawings to colourful, stylised illustrations, and i enjoy experimenting with different materials and ways of making pictures.
+
+<details class="more">
+<summary>more about how i teach</summary>
 
 i teach the skills that underpin almost every kind of drawing, from traditional fine art to fantasy illustration, manga, comics and character design.
 
@@ -24,6 +27,8 @@ there's no house style, no expectation of perfection and no requirement to have 
 
 my aim is to give you the skills, confidence and curiosity to keep drawing long after our time together is over.
 
+</details>
+
 ## taught by a person
 
 you can ask a chatbot how to draw a horse and it will give you a tidy list of steps. it can't see your drawing. it can't see how you're holding the charcoal, or notice that your horse went wrong at the shoulder and nowhere else.
@@ -31,10 +36,6 @@ you can ask a chatbot how to draw a horse and it will give you a tidy list of st
 i can. i'll watch how you work and show you the one thing that will make the biggest difference to you that week.
 
 a machine can make a picture for you in seconds. making one yourself is the whole point.
-
-## three ways to learn
-
-join a small evening group in lydney, book one-to-one sessions that i build entirely around you, or learn to draw digitally with me in 30 days, one-to-one over zoom, from wherever you are.
 
 ## give it to someone
 
