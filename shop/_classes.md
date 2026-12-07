@@ -2,6 +2,7 @@
 title: learn to draw whatever you like
 summary: drawing classes in lydney with chelsea hopkins, illustrator. a six week evening course in a small group, or one-to-one sessions built around you.
 shelf: two ways to learn
+strip: fox-heads-pencil.jpg | two fox heads sketched in pencil; blue-dragon-ink.jpg | a blue and teal dragon in ink and marker, rearing up among dots of colour; green-dragon-ink.jpg | a green and yellow dragon climbing down through branches, in ink and marker; unicorns.jpg | three pale unicorns with dark manes, heads bowed together, on a lilac background; dog-coloured-pencil.jpg | a tan dog sitting and looking up, drawn in coloured pencil, with the pencils beside it; coyotes-painting.jpg | two coyotes with their mouths open, painted in profile against a dark background
 photo: chelsea.jpg
 photoalt: chelsea laughing, with dark wavy hair and a tie-dye hoodie, in front of an orange wall
 ---

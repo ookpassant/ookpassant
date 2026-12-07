@@ -53,7 +53,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { parse, bool } = require('./lib/frontmatter');
-const { render } = require('./lib/markdown');
+const { render, jpegSize } = require('./lib/markdown');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, '_site');
@@ -416,7 +416,9 @@ if (classes.length) {
   const frames = String(lead.data.strip || '').split(';').map((s) => s.trim()).filter(Boolean).map((s) => {
     const [f, alt] = s.split('|').map((p) => p.trim());
     if (!alt) throw new Error(`shop/_classes.md: the strip picture ${f} needs alt text after a pipe (fox.jpg | a fox in ink)`);
-    return `<li><img src="${classAsset(f, 'strip')}" alt="${esc(alt)}" loading="lazy" decoding="async"></li>`;
+    // real width and height, so the strip is the right length before the pictures load.
+    const size = jpegSize(path.join(ROOT, 'assets', 'classes', f));
+    return `<li><img src="${classAsset(f, 'strip')}" alt="${esc(alt)}"${size ? ` width="${size.width}" height="${size.height}"` : ''} decoding="async"></li>`;
   });
   const strip = frames.length ? frames : Array.from({ length: 6 }, () => `<li>${empty('my work to come')}</li>`);
 
