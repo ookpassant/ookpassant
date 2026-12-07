@@ -4,15 +4,24 @@ price: 99
 category: classes
 kind: class
 ---
-six weeks of learning to draw from scratch, in lydney, starting the week of 18 january.
+six weeks that take you from your first marks to a finished piece of your own. lydney, starting the week of 18 january.
 
-two hours a week, in the evening. pencil and charcoal, a small group of ten, and me showing you how to look properly at the thing in front of you. if you think you can't draw, this is the one for you.
+two hours a week, in the evening, in a group of ten. you don't need any experience. if you think you can't draw, this is the one for you.
+
+## how the six weeks go
+
+1. **learning to see.** line, shape and measuring, in pencil and charcoal. you learn to draw what's actually in front of you.
+2. **light and dark.** sorting anything into light, middle and dark, then building a drawing out of those shapes.
+3. **people.** getting the movement and weight of a figure down in a couple of minutes.
+4. **mist and distance.** watercolour, and how wet the paper is. soft edges, glow, and people as simple shapes against the light.
+5. **colour and a face.** mixing colour on purpose from a small palette, and a simple head study.
+6. **your own piece.** one finished picture from a photograph you bring, in whichever medium you liked best.
+
+## the practical bit
 
 everything you need is on the table when you arrive. you don't have to bring or buy anything.
 
 it'll be a monday or a tuesday evening, and i'm pinning down the room now. email me to book a place and tell me which evening suits you better. i'll confirm the day and the venue before i take any money.
-
-taught by me. i'm an illustrator, and i'd like more people drawing.
 
 ## if you can't make it
 
