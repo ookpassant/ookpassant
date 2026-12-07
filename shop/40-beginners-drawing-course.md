@@ -9,50 +9,36 @@ order: 1
 image: beginners-drawing-course.jpg
 alt: a horse bucking with its head down, drawn in loose black brush strokes
 ---
-six weeks, a table full of art materials, and a little time each week to make something of your own.
+a six-week evening drawing course for beginners in lydney, starting the week of 18 january. there are ten places and all materials are included.
 
-starting the week of 18 january in lydney, we'll spend six evenings exploring drawing, experimenting with different materials and learning to look at the world a little differently.
+i'll teach you the basics of drawing using charcoal, ink and coloured pencils. you can use those skills to draw anything you like, including fantasy, manga and comics. i'll adapt our exercises to suit what the group is interested in.
 
-you don't need any experience, a collection of art supplies or even particularly good handwriting. if you've spent your life telling people you can't draw, i'd especially love to have you along.
+## what we'll cover
 
-there'll be just ten of us, for two hours a week, with plenty of time to experiment, ask questions and find your feet.
+**week one · line and proportion**<br>
+draw in charcoal and ink, learning to measure, break things down into shapes and get the proportions right.
 
-## what we'll explore
+**week two · light and shadow**<br>
+make a charcoal drawing using just three tones: light, middle and dark.
 
-**week one · learning to see**<br>
-we'll get acquainted with charcoal and ink, exploring line, shape, proportion and how to draw what we actually see, rather than what we think we see.
+**week three · figure drawing**<br>
+quick sketches of figures to practise drawing movement, weight and proportions.
 
-**week two · finding the light**<br>
-discover how much you can do with just three tones. we'll explore light, shadow and the lovely expressive qualities of charcoal.
+**week four · depth and atmosphere**<br>
+use charcoal and ink washes to draw distance, mist, light and soft edges.
 
-**week three · people in motion**<br>
-loose, lively figure drawing. we'll capture movement, weight and character with a few well-placed marks, without getting bogged down in the details.
+**week five · colour**<br>
+learn to layer and mix coloured pencils on paper, use colour in shadows and draw a portrait.
 
-**week four · a little atmosphere**<br>
-mist, distance, soft edges and glowing light. we'll experiment with charcoal and ink washes to create pictures with a real sense of atmosphere.
+**week six · your own drawing**<br>
+bring a reference or an idea for something you'd like to draw. we'll work on a finished piece using your choice of materials.
 
-**week five · a world of colour**<br>
-we'll bring out the coloured pencils, explore layering and mixing colours on paper, discover unexpected colours in shadows and try our hand at a portrait.
+## booking
 
-**week six · something of your own**<br>
-bring along a photograph of something you'd love to draw. we'll spend the final evening bringing it to life, using whichever of the materials you've enjoyed most over the past five weeks.
+we'll meet for two hours a week. i'm finalising the venue in lydney and the course will run on either monday or tuesday evenings.
 
-## the practical bits
+email me to reserve a place and let me know which evening suits you. i'll confirm the day and venue before asking for payment. you don't need to buy any art supplies.
 
-* six weekly evening sessions, two hours each
-* a small group of just ten people
-* all abilities welcome, especially complete beginners
-* all art materials provided
-* based in lydney, starting the week of 18 january
+## cancellations
 
-everything you need will be waiting on the table when you arrive. there's no need to buy anything beforehand.
-
-i'm currently finalising the venue, and sessions will take place on either a monday or a tuesday evening.
-
-to reserve a place, simply drop me an email and let me know which evening works best for you. i'll confirm the day and venue before asking for any payment.
-
-## if your plans change
-
-if you need to cancel, just let me know at least a week before our first session and i'll refund you in full. after that, i'll happily refund you if i can find someone to take your place.
-
-come and get your hands a little messy, learn something new and see what you're capable of making.
+cancel at least a week before the first session for a full refund. after that, i'll refund you if i can fill your place.
