@@ -38,6 +38,6 @@ join a small evening group in lydney, book one-to-one sessions that i build enti
 
 ## give it to someone
 
-every one of these can be bought as a gift voucher. i'll send you a voucher to print or forward, and whoever you give it to books their own dates with me. vouchers are good for 12 months.
+every one of these can be bought as a gift voucher. pay for it online, and i'll email you a voucher to print or forward. whoever you give it to books their own dates with me. vouchers are good for 12 months.
 
 you'll find the voucher button on each class page.

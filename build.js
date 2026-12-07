@@ -305,7 +305,7 @@ function buyButton(i) {
     const gift = i.gift
       ? `<a class="item-buy item-buy--second" href="${esc(i.gift)}" data-item="${esc(i.slug)}" data-how="voucher">buy as a gift voucher · ${money(i.price)}</a>`
       : `<a class="item-buy item-buy--second mail" data-u="hello" data-d="chelseahopkins.co.uk" data-s="${esc(`gift voucher: ${i.title}`)}" data-item="${esc(i.slug)}" data-how="voucher" href="#">email for a gift voucher · ${money(i.price)}</a>`;
-    return book + gift + `<p class="item-buy-note">a voucher is for giving. i'll send you one to print or forward, and they pick their own dates. it's good for 12 months.</p>`;
+    return book + gift + `<p class="item-buy-note">a voucher is for giving. i'll email you one to print or forward, and they pick their own dates. it's good for 12 months.</p>`;
   }
   if (i.buy) {
     return `<a class="item-buy" href="${esc(i.buy)}" data-item="${esc(i.slug)}">buy · ${money(i.price)} + £2 postage</a>` +

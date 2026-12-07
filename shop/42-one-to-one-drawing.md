@@ -3,6 +3,7 @@ title: one-to-one drawing, six sessions
 price: 450
 category: classes
 kind: class
+gift: https://buy.stripe.com/00wcN45jL2JQcV2dDI2cg0I
 order: 2
 image: one-to-one-drawing.jpg
 alt: a tan dog sitting and looking up, drawn in coloured pencil, with the pencils beside it
