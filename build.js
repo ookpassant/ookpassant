@@ -487,6 +487,8 @@ index = index.replace(/<!-- notes:start -->[\s\S]*?<!-- notes:end -->/,
     : '<!-- notes:start --><p class="prose">nothing written up yet.</p><!-- notes:end -->');
 // the way into the shop appears once there is something real in it.
 index = index.replace(/<!-- shop-link:(.*?) -->/g, (_, link) => (shopOpen ? link : ''));
+// the same for classes: the door is there when there is a class to book.
+index = index.replace(/<!-- classes-link:(.*?) -->/g, (_, link) => (classes.length ? link : ''));
 fs.writeFileSync(indexPath, index);
 
 // ---------- github profile readme ----------
