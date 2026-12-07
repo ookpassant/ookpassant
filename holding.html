@@ -44,6 +44,7 @@
   --blue: #2f4fe6;
   --yellow: #f7c948;
   --red: #e8432e;
+  --green: #6fbf2c;
   --gold: #c9962e;
 }
 @media (prefers-color-scheme: dark) {
@@ -55,6 +56,7 @@
     --blue: #7c93ff;
     --yellow: #ffd75e;
     --red: #ff7a63;
+    --green: #8fd956;
     --gold: #e0b04a;
   }
 }
@@ -100,13 +102,13 @@ h1 {
   color: var(--muted);
 }
 
-/* three ways in, the same size, side by side. none of them is the main one. */
+/* a few ways in, the same size, side by side. none of them is the main one. */
 .doors {
   list-style: none;
   margin: 0;
   padding: 0 6px 6px 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
   gap: 1.5rem;
 }
 .doors a {
@@ -142,6 +144,7 @@ h1 {
   text-transform: uppercase;
 }
 .door-buy { --door: var(--yellow); }
+.door-learn { --door: var(--green); }
 .door-read { --door: var(--blue); }
 .door-meet { --door: var(--red); }
 
@@ -161,6 +164,7 @@ h1 {
   <p class="ask">what are you here for?</p>
   <ul class="doors">
     <!-- shop-link:<li><a class="door-buy" href="/shop/"><b>to buy something</b><span>keyrings, earrings and other small things made from my drawings.</span><i>the shop →</i></a></li> -->
+    <!-- classes-link:<li><a class="door-learn" href="/classes/"><b>to learn to draw</b><span>a small evening class in lydney, or one-to-one with me, in person or online.</span><i>classes →</i></a></li> -->
     <li><a class="door-read" href="/notes/"><b>to read something</b><span>notes on the things i've built, and what went wrong.</span><i>scribblings →</i></a></li>
     <li><a class="door-meet" href="/about/"><b>to find out who i am</b><span>what i do for a living, and how to get hold of me.</span><i>hello →</i></a></li>
   </ul>
