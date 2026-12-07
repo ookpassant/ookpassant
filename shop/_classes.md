@@ -1,44 +1,23 @@
 ---
 title: learn to draw whatever you like
-summary: drawing classes in lydney with chelsea hopkins, illustrator. a six week evening course in a small group, one-to-one sessions built around you, or one-to-one digital drawing over zoom.
-shelf: three ways to learn
+summary: drawing classes with illustrator chelsea hopkins in lydney and online. six-week beginners' course, private drawing lessons and digital drawing lessons over zoom.
+shelf: drawing classes
 strip: horse-brush.jpg | a horse bucking with its head down, drawn in loose black brush strokes; fox-heads-pencil.jpg | two fox heads sketched in pencil; dog-coloured-pencil.jpg | a tan dog sitting and looking up, drawn in coloured pencil, with the pencils beside it; blue-dragon-ink.jpg | a blue and teal dragon in ink and marker, rearing up among dots of colour; knight.jpg | a knight in armour with an orange plume and a green lance, riding a dappled grey horse under a yellow sun; unicorns.jpg | three pale unicorns with dark manes, heads bowed together, on a lilac background; green-dragon-ink.jpg | a green and yellow dragon climbing down through branches, in ink and marker; unicorns-and-trout.jpg | line drawings of two long-bodied unicorns and two trout; coyotes-painting.jpg | two coyotes with their mouths open, painted in profile against a dark background
 photo: chelsea.jpg
 photoalt: chelsea laughing, with dark wavy hair and a tie-dye hoodie, in front of an orange wall
 ---
-drawing, imagination and experimentation, in lydney and online. three ways to learn, all taught by me.
+i teach drawing in lydney and online. come along to a six-week evening course or book some one-to-one lessons.
 
 ## hello, i'm chelsea
 
-i'm an illustrator and creative professional with a ba (hons) in illustration and over a decade of professional creative experience.
+i have a ba (hons) in illustration and over ten years of professional creative experience. i mostly draw animals, fantasy creatures and characters, using everything from charcoal and ink to digital drawing.
 
-i love drawing animals, imaginary creatures, characters and little worlds of my own. my work ranges from loose, expressive drawings to colourful, stylised illustrations, and i enjoy experimenting with different materials and ways of making pictures.
+i'll teach you the basics of drawing, whether you want to draw portraits, manga, comics or the characters from your d&d campaign. i'll adapt the exercises to suit the group. if everyone wants to draw dragons, i'll bring some dragons to draw.
 
-<details class="more">
-<summary>more about how i teach</summary>
+you don't need any experience and you don't have to draw in my style. i'll demonstrate techniques, work through exercises with you and help you with your own drawings as you go.
 
-i teach the skills that underpin almost every kind of drawing, from traditional fine art to fantasy illustration, manga, comics and character design.
+## gift vouchers
 
-you might want to draw your dog, a favourite landscape, a character from your d&d campaign or something that doesn't exist outside your own head yet. all of those are equally welcome.
-
-we'll learn the fundamentals together, but i'll adapt our exercises and reference materials to suit what you're interested in. if everyone wants to draw dragons, i'll bring us some dragons to draw.
-
-there's no house style, no expectation of perfection and no requirement to have drawn anything since school.
-
-my aim is to give you the skills, confidence and curiosity to keep drawing long after our time together is over.
-
-</details>
-
-## taught by a person
-
-you can ask a chatbot how to draw a horse and it will give you a tidy list of steps. it can't see your drawing. it can't see how you're holding the charcoal, or notice that your horse went wrong at the shoulder and nowhere else.
-
-i can. i'll watch how you work and show you the one thing that will make the biggest difference to you that week.
-
-a machine can make a picture for you in seconds. making one yourself is the whole point.
-
-## give it to someone
-
-every one of these can be bought as a gift voucher. pay for it online, and i'll email you a voucher to print or forward. whoever you give it to books their own dates with me. vouchers are good for 12 months.
+all three courses are available as gift vouchers. i'll email you a voucher to print or forward, and the recipient can arrange their dates with me. vouchers are valid for 12 months.
 
 you'll find the voucher button on each class page.
