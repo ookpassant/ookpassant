@@ -391,18 +391,53 @@ for (const i of onSale) {
 }
 
 // ---------- classes ----------
+// /classes/ is the lead-in page: who is teaching, a strip of her work, then the
+// classes as cards. the words and pictures come from shop/_classes.md.
+//   photo: me.jpg                       a photo of chelsea, in assets/classes/
+//   photoalt: what is in it
+//   strip: fox.jpg | a fox in ink; boar.jpg | a boar in charcoal
+// each strip entry is a file in assets/classes/, a pipe, then its alt text.
+// until the files are there, the page shows empty frames.
 
 const classesPath = path.join(shopDir, '_classes.md');
 if (classes.length) {
   const lead = fs.existsSync(classesPath) ? parse(fs.readFileSync(classesPath, 'utf8')) : { data: {}, body: '' };
+  const classAsset = (f, what) => {
+    if (!fs.existsSync(path.join(ROOT, 'assets', 'classes', f))) throw new Error(`shop/_classes.md wants assets/classes/${f} for the ${what}, which is not there`);
+    return `/assets/classes/${esc(f)}`;
+  };
+  const empty = (label) => `<div class="doodle" role="img" aria-label="no picture yet"><span class="doodle-label">${label}</span></div>`;
+
+  if (lead.data.photo && !lead.data.photoalt) throw new Error('shop/_classes.md has a photo, so it needs photoalt');
+  const portrait = lead.data.photo
+    ? `<img src="${classAsset(lead.data.photo, 'photo')}" alt="${esc(lead.data.photoalt)}" decoding="async">`
+    : empty('photo of me to come');
+
+  const frames = String(lead.data.strip || '').split(';').map((s) => s.trim()).filter(Boolean).map((s) => {
+    const [f, alt] = s.split('|').map((p) => p.trim());
+    if (!alt) throw new Error(`shop/_classes.md: the strip picture ${f} needs alt text after a pipe (fox.jpg | a fox in ink)`);
+    return `<li><img src="${classAsset(f, 'strip')}" alt="${esc(alt)}" loading="lazy" decoding="async"></li>`;
+  });
+  const strip = frames.length ? frames : Array.from({ length: 6 }, () => `<li>${empty('my work to come')}</li>`);
+
+  // a class card says what the class is, not just what it is called.
+  const classCard = (i) =>
+    `<li class="item class-card${i.sold ? ' item--sold' : ''}"><a href="/shop/${esc(i.slug)}/">` +
+    `<span class="item-frame">${photo(i, i.images[0], true)}${i.sold ? '<span class="item-flag">full</span>' : ''}</span>` +
+    `<span class="item-title">${esc(i.title)}</span>` +
+    `<span class="item-price">${money(i.price)}</span>` +
+    `<span class="class-card-about">${esc(i.summary)}</span>` +
+    `</a></li>`;
+
   fs.mkdirSync(path.join(OUT, 'classes'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'classes', 'index.html'), fill(fs.readFileSync(path.join(ROOT, 'templates', 'classes.html'), 'utf8'), {
     robots: shopRobots,
     title: esc(lead.data.title || 'classes'),
     summary: esc(lead.data.summary || 'drawing classes with chelsea hopkins.'),
-    lead: lead.body.trim() ? `<div class="note-body">\n${render(lead.body)}</div>` : '',
-    classes: `<section class="group" id="classes">\n<h2 class="group-head">classes<span class="group-count">${classes.length}</span></h2>\n` +
-      `<ul class="items">\n${classes.map(item).join('\n')}\n</ul>\n</section>`,
+    lead: `<div class="classes-hello">\n<figure class="classes-photo">${portrait}</figure>\n<div class="note-body">\n${render(lead.body)}</div>\n</div>`,
+    strip: `<ul class="filmstrip" aria-label="some of my work">\n${strip.join('\n')}\n</ul>`,
+    classes: `<section class="group" id="classes">\n<h2 class="group-head">${esc(lead.data.shelf || 'classes')}<span class="group-count">${classes.length}</span></h2>\n` +
+      `<ul class="items class-cards">\n${classes.map(classCard).join('\n')}\n</ul>\n</section>`,
   }));
 }
 

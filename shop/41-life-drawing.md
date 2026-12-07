@@ -3,6 +3,7 @@ title: life drawing
 price: 25
 category: classes
 kind: class
+draft: true
 ---
 two hours of drawing from a life model, in lydney. short poses to warm up, then longer ones to settle into.
 
