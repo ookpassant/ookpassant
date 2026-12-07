@@ -321,8 +321,11 @@ const item = (i) =>
   `<span class="item-price">${money(i.price)}</span>` +
   `</a></li>`;
 
+// classes are not on the shop shelves. they have their own page, /classes/,
+// which opens with shop/_classes.md and then lists them.
+const classes = onSale.filter((i) => i.isClass);
 const shelves = [];
-for (const i of onSale) {
+for (const i of onSale.filter((i) => !i.isClass)) {
   let shelf = shelves.find((s) => s.category === i.category);
   if (!shelf) shelves.push(shelf = { category: i.category, items: [] });
   shelf.items.push(i);
@@ -341,13 +344,13 @@ const shopNotice = shopOpen || !items.length ? '' : '<p class="shop-notice"><b>n
 fs.mkdirSync(path.join(OUT, 'shop'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'shop', 'index.html'), fill(fs.readFileSync(path.join(ROOT, 'templates', 'shop.html'), 'utf8'), {
   robots: shopRobots,
-  count: shopOpen ? ` · ${onSale.length}` : '',
+  count: shopOpen ? ` · ${onSale.length - classes.length}` : '',
   notice: shopNotice,
   // with one shelf there is nowhere to jump to.
   nav: shelves.length > 1
     ? `<nav class="shelf-nav" aria-label="shelves">${shelves.map((s) => `<a href="#${shelfId(s.category)}">${esc(s.category)}</a>`).join('')}</nav>`
     : '',
-  shelves: onSale.length
+  shelves: shelves.length
     ? shelves.map((s) => `<section class="group" id="${shelfId(s.category)}">\n<h2 class="group-head">${esc(s.category)}<span class="group-count">${s.items.length}</span></h2>\n` +
         `<ul class="items">\n${s.items.map(item).join('\n')}\n</ul>\n</section>`).join('\n')
     : '<p class="prose">nothing on the shelves yet.</p>',
@@ -375,13 +378,31 @@ for (const i of onSale) {
       },
     }).replace(/</g, '\\u003c'),
     category: esc(i.category),
-    shelf: shelves.length > 1 ? `#${shelfId(i.category)}` : '',
+    section: i.isClass ? 'classes' : 'shop',
+    backto: i.isClass ? 'back to the classes' : 'back to the shop',
+    more: i.isClass ? '/classes/' : `/shop/${shelves.length > 1 ? `#${shelfId(i.category)}` : ''}`,
     notice: shopNotice,
     photos: i.images.length ? i.images.map((f, n) => photo(i, f, n > 0)).join('\n') : photo(i, '', false),
     price: money(i.price),
     about: i.html,
     buy: buyButton(i),
     sold: i.sold ? ' item-page--sold' : '',
+  }));
+}
+
+// ---------- classes ----------
+
+const classesPath = path.join(shopDir, '_classes.md');
+if (classes.length) {
+  const lead = fs.existsSync(classesPath) ? parse(fs.readFileSync(classesPath, 'utf8')) : { data: {}, body: '' };
+  fs.mkdirSync(path.join(OUT, 'classes'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'classes', 'index.html'), fill(fs.readFileSync(path.join(ROOT, 'templates', 'classes.html'), 'utf8'), {
+    robots: shopRobots,
+    title: esc(lead.data.title || 'classes'),
+    summary: esc(lead.data.summary || 'drawing classes with chelsea hopkins.'),
+    lead: lead.body.trim() ? `<div class="note-body">\n${render(lead.body)}</div>` : '',
+    classes: `<section class="group" id="classes">\n<h2 class="group-head">classes<span class="group-count">${classes.length}</span></h2>\n` +
+      `<ul class="items">\n${classes.map(item).join('\n')}\n</ul>\n</section>`,
   }));
 }
 
@@ -422,6 +443,7 @@ const urls = [
   ...(listed.length ? [{ loc: `${SITE}/notes/`, lastmod: listed[0].date, freq: 'weekly' }] : []),
   { loc: `${SITE}/about/`, lastmod: today, freq: 'monthly' },
   ...(shopOpen ? [{ loc: `${SITE}/shop/`, lastmod: today, freq: 'weekly' }] : []),
+  ...(classes.length ? [{ loc: `${SITE}/classes/`, lastmod: today, freq: 'weekly' }] : []),
   ...(shopOpen ? onSale.map((i) => ({ loc: `${SITE}/shop/${i.slug}/`, lastmod: today, freq: 'weekly' })) : []),
   ...listed.map((n) => ({ loc: SITE + n.url, lastmod: n.date, freq: 'yearly' })),
 ];
@@ -462,6 +484,6 @@ console.log(
   `built ${all.length} note${all.length === 1 ? '' : 's'} into ${path.relative(ROOT, OUT)}/` +
   (lockedCount ? ` · ${lockedCount} locked` : '') +
   (hidden ? ` · ${hidden} unlisted` : '') +
-  (shopOpen ? ` · ${onSale.length} in the shop` : items.length ? ' · shop shows stand-ins only' : '') +
+  (shopOpen ? ` · ${onSale.length - classes.length} in the shop${classes.length ? ` · ${classes.length} classes` : ''}` : items.length ? ' · shop shows stand-ins only' : '') +
   (HOLDING ? ' · homepage is the holding page' : ''),
 );

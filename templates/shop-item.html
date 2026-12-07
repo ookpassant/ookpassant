@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}} · shop · chelsea hopkins</title>
+<title>{{title}} · {{section}} · chelsea hopkins</title>
 <meta name="description" content="{{summary}}">
 <meta name="robots" content="{{robots}}">
 <link rel="canonical" href="{{url}}">
@@ -22,7 +22,7 @@
 
 <header class="note-head">
   <a class="crumb" href="/">← chelsea hopkins</a>
-  <a class="crumb" href="/shop/">shop</a>
+  <a class="crumb" href="/{{section}}/">{{section}}</a>
 </header>
 
 <main class="note-main shop-main">
@@ -37,14 +37,14 @@
       <p class="item-page-price"><span>{{price}}</span></p>
       <div class="note-body">{{about}}</div>
       {{buy}}
-      <p class="item-page-more"><a href="/shop/{{shelf}}">← more {{category}}</a></p>
+      <p class="item-page-more"><a href="{{more}}">← more {{category}}</a></p>
     </div>
   </article>
 </main>
 
 <footer class="colophon">
   <p>chelsea hopkins</p>
-  <p><a href="/shop/">back to the shop</a></p>
+  <p><a href="/{{section}}/">{{backto}}</a></p>
 </footer>
 
 <script src="/main.js" defer></script>
