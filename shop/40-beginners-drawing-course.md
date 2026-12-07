@@ -10,12 +10,12 @@ two hours a week, in the evening, in a group of ten. you don't need any experien
 
 ## how the six weeks go
 
-1. **learning to see.** line, shape and measuring, in pencil and charcoal. you learn to draw what's actually in front of you.
-2. **light and dark.** sorting anything into light, middle and dark, then building a drawing out of those shapes.
+1. **learning to see.** line, shape and measuring, in charcoal and ink. you learn to draw what's actually in front of you.
+2. **light and dark.** sorting anything into light, middle and dark, then building a charcoal drawing out of those shapes.
 3. **people.** getting the movement and weight of a figure down in a couple of minutes.
-4. **mist and distance.** watercolour, and how wet the paper is. soft edges, glow, and people as simple shapes against the light.
-5. **colour and a face.** mixing colour on purpose from a small palette, and a simple head study.
-6. **your own piece.** one finished picture from a photograph you bring, in whichever medium you liked best.
+4. **mist and distance.** smudged charcoal and watered-down ink. soft edges, glow, and people as simple shapes against the light.
+5. **colour and a face.** coloured pencils. layering colour, finding the colour in shadows, and a simple head study.
+6. **your own piece.** one finished picture from a photograph you bring, in charcoal, ink or coloured pencil.
 
 ## the practical bit
 
