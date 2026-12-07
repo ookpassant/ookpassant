@@ -44,6 +44,10 @@
 // they show only while there are no real items, on a page that says so and
 // stays out of search engines and the site's own links. shop/_info.md is the
 // small print under the items.
+//
+// a class is a shop item with `kind: class`. nothing gets posted, so its button
+// says "book a place" with no postage line, `nopost` is ignored, the fallback
+// with no `buy` link is "email to book", and `sold: true` reads as "full".
 
 const fs = require('fs');
 const path = require('path');
@@ -265,6 +269,8 @@ const items = shopFiles.filter((f) => !f.startsWith('_')).map((file) => {
     buy: data.buy || '',
     nopost: data.nopost || '',
     sold: bool(data.sold),
+    // a class is booked, not posted. see the note at the top of this file.
+    isClass: String(data.kind || '').trim().toLowerCase() === 'class',
     example: bool(data.example),
     order: data.order !== undefined ? Number(data.order) : Infinity,
     html: render(body),
@@ -285,8 +291,13 @@ const shopOpen = realItems.length > 0;
 const onSale = shopOpen ? realItems : items;
 
 function buyButton(i) {
-  if (i.sold) return `<span class="item-buy item-buy--off">sold</span>`;
+  if (i.sold) return `<span class="item-buy item-buy--off">${i.isClass ? 'full' : 'sold'}</span>`;
   if (!shopOpen) return `<span class="item-buy item-buy--off">not on sale yet</span>`;
+  if (i.isClass) {
+    return i.buy
+      ? `<a class="item-buy" href="${esc(i.buy)}" data-item="${esc(i.slug)}" data-how="booking">book a place · ${money(i.price)}</a>`
+      : `<a class="item-buy mail" data-u="hello" data-d="chelseahopkins.co.uk" data-s="${esc(`booking: ${i.title}`)}" data-item="${esc(i.slug)}" href="#">email to book · ${money(i.price)}</a>`;
+  }
   if (i.buy) {
     return `<a class="item-buy" href="${esc(i.buy)}" data-item="${esc(i.slug)}">buy · ${money(i.price)} + £2 postage</a>` +
       (i.nopost
@@ -305,7 +316,7 @@ const photo = (i, file, lazy) => (file
 // words and the button live on the item's own page.
 const item = (i) =>
   `<li class="item${i.sold ? ' item--sold' : ''}"><a href="/shop/${esc(i.slug)}/">` +
-  `<span class="item-frame">${photo(i, i.images[0], true)}${i.sold ? '<span class="item-flag">sold</span>' : ''}</span>` +
+  `<span class="item-frame">${photo(i, i.images[0], true)}${i.sold ? `<span class="item-flag">${i.isClass ? 'full' : 'sold'}</span>` : ''}</span>` +
   `<span class="item-title">${esc(i.title)}</span>` +
   `<span class="item-price">${money(i.price)}</span>` +
   `</a></li>`;
