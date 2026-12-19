@@ -35,7 +35,7 @@ Or try <a href="https://whimsee.co.uk">Whimsee</a>, the app I built that sends y
 
 I’m Chelsea. I work across communications, creative production and technology, with an illustration degree that keeps finding new uses. I like the moment when an idea stops being hypothetical, especially when it takes a good team to get there.
 
-**I’m available for work.** Projects, contracts and retainers through [Hopkins Action](https://hopkinsaction.com) suit me best right now, and I’m open to the right full-time role. My [LinkedIn](https://linkedin.com/in/chelsea-hopkins-50822811a) has the outline, and there’s more on my CV than on there, so ask me for it.
+The work history is on [LinkedIn](https://linkedin.com/in/chelsea-hopkins-50822811a). The thinking is in the [notes](https://chelseahopkins.co.uk/notes/).
 
 Whimsee started with a question I couldn’t leave alone: could an illustrator make something real with code? It is now in both app stores.
 
@@ -102,7 +102,7 @@ The technical pieces are not the whole voice. These are the ones I would use if 
 
 ## Work
 
-I build apps, WordPress and WooCommerce tools that real people use, through [Hopkins Action](https://hopkinsaction.com). Before that I spent a decade in brand, PR and communications, most recently for a global hosting company, where I managed creative teams, developed people and helped cost and deliver event production. I’m a Chartered PR practitioner; it’s part of the toolkit, not the whole toolbox.
+I’ve spent ten years in brand, PR and communications, most recently for a global hosting company, where I managed creative teams, developed people and helped cost and deliver event production. I also build apps, WordPress and WooCommerce tools that real people use, through [Hopkins Action](https://hopkinsaction.com). I’m a Chartered PR practitioner; it’s part of the toolkit, not the whole toolbox.
 
 The thread through all of it is the same: understand the thing properly, find the people who care about it, and explain it without pretending the difficult parts are simple.
 
