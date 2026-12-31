@@ -1007,3 +1007,22 @@ a.item-buy:hover { background: var(--blue); border-color: var(--blue); color: va
 .classes-intro p { margin: 0; }
 .shop-main .classes-intro + .group { margin-top: 2rem; }
 .classes-hello { margin-top: 3.5rem; }
+
+/* ---------- work ---------- */
+/* pictures keep their own shape: nothing here is cropped. columns fill from the
+   top, so the first pictures in work/_work.md are the first ones seen. */
+
+.work-intro { max-width: var(--measure); font-size: 1.15em; }
+.work-intro p { margin: 0 0 1rem; text-wrap: pretty; }
+.work-hire { margin: 2rem 0 0; }
+.work-pictures { list-style: none; margin: 1.5rem 0 0; padding: 0 6px 0 0; columns: 2; column-gap: 1.75rem; }
+.work-pictures li { break-inside: avoid; padding-bottom: 1.75rem; }
+.work-pictures figure { margin: 0; }
+.work-pictures img, .work-pictures .doodle { width: 100%; height: auto; border: 3px solid var(--ink); box-shadow: var(--hard); }
+.work-pictures .doodle { aspect-ratio: 3 / 2; }
+.work-pictures li:nth-child(3n + 2) .doodle { aspect-ratio: 4 / 5; }
+.work-pictures figcaption { margin-top: .9rem; color: var(--muted); text-transform: none; letter-spacing: .02em; }
+body.work-page:not(.has-sidenotes) .video { margin: 1.5rem 6px 0 0; }
+.work-page .video-frame.doodle { display: grid; background: repeating-linear-gradient(135deg, var(--blue) 0 34px, var(--green) 34px 68px); }
+.work-piece { padding: 1.1rem 0; }
+@media (max-width: 40rem) { .work-pictures { columns: 1; } }

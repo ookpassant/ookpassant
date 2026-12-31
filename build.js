@@ -49,6 +49,14 @@
 // says "book a place" with no postage line, `nopost` is ignored, the fallback
 // with no `buy` link is "email to book", and `sold: true` reads as "full".
 
+// /work/ is pictures, video and writing for people who might book me. it all
+// comes from work/_work.md, one line per thing under three headings:
+//   ## pictures   file.jpg | what is in it | caption        (assets/work/)
+//   ## video      youtube link | title
+//   ## words      link | headline | where it ran | a line about it
+// the caption and the words link are optional. until there is a picture, the
+// page shows empty frames, stays out of search engines and nothing links to it.
+
 const fs = require('fs');
 const path = require('path');
 
@@ -164,6 +172,7 @@ function copy(src, dst) {
       if (path.basename(src) === 'notes' && /\.(md|enc)$/.test(name)) continue;
       // shop items are rendered into /shop/ below; their sources stay behind too.
       if (src === path.join(ROOT, 'shop') && /\.md$/.test(name)) continue;
+      if (src === path.join(ROOT, 'work') && /\.md$/.test(name)) continue;
       copy(path.join(src, name), path.join(dst, name));
     }
   } else {
@@ -475,6 +484,61 @@ if (classes.length) {
   }));
 }
 
+// ---------- work ----------
+
+const workPath = path.join(ROOT, 'work', '_work.md');
+let workOpen = false;
+if (fs.existsSync(workPath)) {
+  const { data, body } = parse(fs.readFileSync(workPath, 'utf8'));
+  const [intro, ...parts] = body.split(/^## /m);
+  const lines = (name) => {
+    const part = parts.find((p) => p.split('\n')[0].trim() === name);
+    return part ? part.split('\n').slice(1).filter((l) => l.trim()).map((l) => l.split('|').map((c) => c.trim())) : [];
+  };
+  const frame = (label) => `<div class="doodle" role="img" aria-label="${label}"><span class="doodle-label">${label}</span></div>`;
+
+  const pictures = lines('pictures').map(([file, alt, caption]) => {
+    const src = path.join(ROOT, 'assets', 'work', file);
+    if (!fs.existsSync(src)) throw new Error(`work/_work.md wants assets/work/${file}, which is not there`);
+    if (!alt) throw new Error(`work/_work.md: ${file} needs alt text after a pipe (car.jpg | a rally car sideways in mud)`);
+    // camera files are huge and can carry a location. resize and strip them first.
+    if (fs.statSync(src).size > 1024 * 1024) throw new Error(`assets/work/${file} is over 1MB. export it at about 2000px on the long side, without metadata`);
+    return { file, alt, caption, size: jpegSize(src) };
+  });
+  workOpen = pictures.length > 0;
+
+  const shots = pictures.map((p, n) => `<li><figure><img src="/assets/work/${esc(p.file)}" alt="${esc(p.alt)}"` +
+    `${p.size ? ` width="${p.size.width}" height="${p.size.height}"` : ''}${n > 1 ? ' loading="lazy"' : ''} decoding="async">` +
+    `${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure></li>`);
+  const films = lines('video').map(([ref, title]) => {
+    const html = render(`[video: ${ref} | ${title || 'video by chelsea hopkins'}]`);
+    if (!html.includes('<iframe')) throw new Error(`work/_work.md: could not read a youtube link in "${ref}"`);
+    return html;
+  });
+  const words = lines('words').map(([href, title, where, about]) => {
+    if (href && !/^https:\/\//.test(href)) throw new Error(`work/_work.md: "${title}" needs a full https:// link, or nothing before the first pipe`);
+    const inner = `<span class="entry-cat">${esc(where || '')}</span><b class="entry-title">${esc(title)}</b>${about ? `<p class="entry-summary">${esc(about)}</p>` : ''}`;
+    return `<li class="entry">${href ? `<a href="${esc(href)}">${inner}</a>` : `<div class="work-piece">${inner}</div>`}</li>`;
+  });
+
+  const section = (id, html) => `<section class="group" id="${id}">\n<h2 class="group-head">${id}</h2>\n${html}\n</section>`;
+  fs.mkdirSync(path.join(OUT, 'work'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'work', 'index.html'), fill(fs.readFileSync(path.join(ROOT, 'templates', 'work.html'), 'utf8'), {
+    title: esc(data.title || 'work'),
+    summary: esc(data.summary || ''),
+    robots: workOpen ? 'index,follow' : 'noindex,nofollow',
+    ogimage: workOpen ? `<meta property="og:image" content="${SITE}/assets/work/${esc(pictures[0].file)}">\n<meta name="twitter:card" content="summary_large_image">` : '',
+    intro: render(intro.trim()),
+    videolink: workOpen && !films.length ? '' : '<a href="#video">video</a>',
+    sections: [
+      section('pictures', `<ul class="work-pictures">\n${(shots.length ? shots : Array.from({ length: 6 }, () => `<li>${frame('picture to come')}</li>`)).join('\n')}\n</ul>`),
+      // once the page is open, an empty video frame would just look unfinished.
+      workOpen && !films.length ? '' : section('video', films.length ? films.join('\n') : `<figure class="video"><div class="video-frame doodle" role="img" aria-label="video to come"><span class="doodle-label">video to come</span></div></figure>`),
+      section('words', `<ol class="entries">\n${words.join('\n')}\n</ol>`),
+    ].join('\n'),
+  }));
+}
+
 // ---------- homepage ----------
 
 const indexPath = path.join(OUT, 'index.html');
@@ -489,6 +553,8 @@ index = index.replace(/<!-- notes:start -->[\s\S]*?<!-- notes:end -->/,
 index = index.replace(/<!-- shop-link:(.*?) -->/g, (_, link) => (shopOpen ? link : ''));
 // the same for classes: the door is there when there is a class to book.
 index = index.replace(/<!-- classes-link:(.*?) -->/g, (_, link) => (classes.length ? link : ''));
+// and for the work, once there is a picture to look at.
+index = index.replace(/<!-- work-link:(.*?) -->/g, (_, link) => (workOpen ? link : ''));
 fs.writeFileSync(indexPath, index);
 
 // ---------- github profile readme ----------
@@ -514,6 +580,7 @@ const urls = [
   ...(listed.length ? [{ loc: `${SITE}/notes/`, lastmod: listed[0].date, freq: 'weekly' }] : []),
   { loc: `${SITE}/about/`, lastmod: today, freq: 'monthly' },
   ...(shopOpen ? [{ loc: `${SITE}/shop/`, lastmod: today, freq: 'weekly' }] : []),
+  ...(workOpen ? [{ loc: `${SITE}/work/`, lastmod: today, freq: 'monthly' }] : []),
   ...(classes.length ? [{ loc: `${SITE}/classes/`, lastmod: today, freq: 'weekly' }] : []),
   ...(shopOpen ? onSale.map((i) => ({ loc: `${SITE}/shop/${i.slug}/`, lastmod: today, freq: 'weekly' })) : []),
   ...listed.map((n) => ({ loc: SITE + n.url, lastmod: n.date, freq: 'yearly' })),
