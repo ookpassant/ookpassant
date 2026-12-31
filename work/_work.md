@@ -26,4 +26,7 @@ conference-reception-listening.jpg | a woman with long hair holding a glass of r
 ## words
 
 https://www.punchline-gloucester.com/articles/aanews/special-report-is-lydneys-housing-boom-reaching-the-high-street | is lydney's housing boom reaching the high street? | punchline | a special report. the town's grown by more than a quarter since 2011, so i asked the shops whether they'd noticed.
-| michèle mouton | slicks 03, in print | a piece on the rally driver.
+https://chelseahopkins.co.uk/notes/i-dont-feel-at-all/ | i don't feel at all | slicks 03 | michèle mouton, eurobeat fancams and the switch that flips on a start line.
+https://www.cityam.com/the-debate-should-we-use-ai-for-everyday-work-tasks/ | should we use ai for everyday work tasks? | city am, the debate | i argued no.
+https://whimsee.co.uk/blog/ellen-hayward-cinderford-wise-woman | ellen hayward, cinderford's wise woman | whimsee | a herbalist from the forest of dean, summoned to court in 1906 for pretended witchcraft. the case was dismissed.
+https://chelseahopkins.co.uk/notes/selling-a-game-nobody-would-let-us-advertise/ | selling a game we couldn't advertise | my notes | no budget and hardly anywhere to promote it. it got 20,000 downloads in ten days and a pc gamer feature.
